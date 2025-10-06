@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mensajes Especiales</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    #mensaje {
+      font-size: 2rem;
+      text-align: center;
+      opacity: 1;
+      transition: opacity 1s ease-in-out;
+      max-width: 80%;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    #siguienteBtn {
+      display: none;
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff4b5c;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #siguienteBtn:hover {
+      background-color: #ff1e56;
+    }
+  </style>
+</head>
+<body>
+  <div id="mensaje">✨ Espera un momento... ✨</div>
+  <button id="siguienteBtn">Siguiente ➡️</button>
+
+  <script>
+    const mensajes = [
+      "✨ Espera un momento... ✨",
+      "💫 Bueno, comencemos 💫",
+      "Verás, lo que te he querido decir en todo este tiempo es que tú...",
+      "❤️ Me gustas mucho ❤️",
+      "Bueno, disculpa por esa declaración tan simple, pero no sabía cómo decírtelo 💌",
+      "💍 Me darías la oportunidad de ser tu pareja? 💍"
+    ];
+
+    let indice = 0;
+    const mensaje = document.getElementById("mensaje");
+    const siguienteBtn = document.getElementById("siguienteBtn");
+
+    function mostrarSiguiente() {
+      mensaje.style.opacity = "0"; // desvanecer
+      setTimeout(() => {
+        indice++;
+        if (indice < mensajes.length) {
+          mensaje.textContent = mensajes[indice];
+          mensaje.style.opacity = "1";
+
+          // Si es el último mensaje, mostrar el botón
+          if (indice === mensajes.length - 1) {
+            setTimeout(() => {
+              siguienteBtn.style.display = "block";
+            }, 1500);
+          } else {
+            // Ajustar tiempos
+            let tiempo = (indice === 2) ? 5000 : 4000;
+            setTimeout(mostrarSiguiente, tiempo);
+          }
+        }
+      }, 1000); // esperar al desvanecimiento
+    }
+
+    // Inicia la secuencia después de 5 segundos
+    setTimeout(mostrarSiguiente, 5000);
+
+    // Acción al hacer clic en "Siguiente"
+    siguienteBtn.addEventListener("click", () => {
+      mensaje.style.opacity = "0";
+      setTimeout(() => {
+        mensaje.textContent = "💭 Verás, si no quieres yo te entiendo, no me enojaré ni nada por el estilo, pero sabré que si te lo dije y que no me lo guardé 💭";
+        mensaje.style.opacity = "1";
+        siguienteBtn.style.display = "none"; // ocultar botón
+
+        // Después de unos segundos, mostrar el penúltimo mensaje
+        setTimeout(() => {
+          mensaje.style.opacity = "0";
+          setTimeout(() => {
+            mensaje.textContent = "Pero bueno, espero tu respuesta 🫣🫣";
+            mensaje.style.opacity = "1";
+
+            // Y luego tu firma
+            setTimeout(() => {
+              mensaje.style.opacity = "0";
+              setTimeout(() => {
+                mensaje.textContent = "Att: Maykel ✍️";
+                mensaje.style.opacity = "1";
+              }, 1000);
+            }, 4000);
+
+          }, 1000);
+        }, 5000);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
